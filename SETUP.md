@@ -13,4 +13,5 @@
 ## Using it
 - Customers open the site and see only items that are on.
 - Staff tap **Staff login** (bottom of the page), enter the PIN, and flip switches. Changes are live for everyone instantly – no save button.
+- Staff can also add menu items and edit an item's name or price; these changes sync through Firestore.
 - Until step 6 is done, the page shows the full menu and staff login is disabled.
