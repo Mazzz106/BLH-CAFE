@@ -57,8 +57,7 @@ footer{text-align:center;color:var(--muted);font-size:12.5px;padding:0 12px 28px
 #pin{width:100%;background:#111;border:1px solid var(--line);color:var(--cream);border-radius:10px;padding:10px;font:inherit;font-size:20px;letter-spacing:.3em;text-align:center}
 #dlg .r{display:flex;gap:8px;margin-top:12px}#dlg .r button{flex:1;border:none;border-radius:999px;padding:9px;font:inherit;font-weight:600;cursor:pointer}
 #err{color:#ff7a7a;font-size:13px;min-height:18px;margin-top:6px}
-.edit-item{display:none;margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;background:transparent;color:var(--cream);font:inherit;font-size:12px;cursor:pointer}
-.staff .edit-item{display:inline-block}
+.edit-item{display:block;margin-top:8px;border:1px solid var(--pink);border-radius:8px;padding:6px 10px;background:#34322f;color:var(--cream);font:inherit;font-size:12px;cursor:pointer}
 #itemDlg{background:#1d1c1b;color:var(--cream);border:2px solid var(--pink);border-radius:16px;padding:20px;font-family:inherit;width:min(380px,92vw)}
 #itemDlg::backdrop{background:#000a}
 #itemDlg h3{margin:0 0 12px;color:var(--pink)}
@@ -157,7 +156,7 @@ function render(){
    const b=el('div','b'),t=el('div','t');t.append(el('span','n',n));
    const pr=el('span','p','₹'+p);if(s)pr.append(el('small',0,'('+s+')'));t.append(pr);b.append(t);
    if(d)b.append(el('p','d',d));b.append(el('div','tag','Hidden from customers'));
-   const edit=el('button','edit-item','Edit name / price');edit.type='button';edit.onclick=()=>openItemDialog('edit',i);b.append(edit);
+   if(staff){const edit=el('button','edit-item','Edit name / price');edit.type='button';edit.onclick=()=>openItemDialog('edit',i);b.append(edit)}
    card.append(sw,b);g.append(card)});
   sec.append(g);app.append(sec);
   const cb=el('button',0,c);cb.onclick=()=>sec.scrollIntoView({behavior:'smooth'});chips.append(cb)});
